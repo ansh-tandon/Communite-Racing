@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     app_timezone: str = "Asia/Kolkata"
     scheduler_enabled: bool = True
     scheduler_interval_seconds: int = 30
+    # Set by Render on every web service. During a race the API calls itself here so the free plan doesn't sleep.
+    render_external_url: str = ""
 
     # OpenF1 auto-answers. Free without an account (after each session); live needs a paid account.
     openf1_enabled: bool = True

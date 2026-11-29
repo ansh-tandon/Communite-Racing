@@ -14,6 +14,7 @@ from app.services.openf1 import close_client
 from app.services.openf1.client import OpenF1Error, OpenF1Unavailable
 from app.services.openf1.rules import RULES
 from app.services.openf1.sync import run_openf1_sync
+from app.services.keep_awake import run_keep_awake
 from app.services.races import ActionError
 from app.services.scheduler import run_scheduler
 
@@ -26,6 +27,7 @@ async def lifespan(_: FastAPI):
     tasks = []
     if s.scheduler_enabled:
         tasks.append(asyncio.create_task(run_scheduler()))
+        tasks.append(asyncio.create_task(run_keep_awake()))
         if s.openf1_enabled:
             tasks.append(asyncio.create_task(run_openf1_sync()))
     yield
