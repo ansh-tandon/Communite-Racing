@@ -28,7 +28,7 @@ Works on **iPhone (Safari)**, **Android (Chrome)** and **desktop**, and installs
 ## Contents
 
 - [What players do](#what-players-do)
-- [Screenshots](#screenshots): [Android](#android) · [iPhone](#iphone-ios) · [Desktop](#desktop) · [Halloween Theme](#halloween-theme) · [Diwali Theme](#diwali-theme)
+- [Screenshots](#screenshots): [Android](#android) · [iPhone](#iphone-ios) · [Desktop](#desktop) · [Halloween Theme](#halloween-theme) · [Diwali Theme](#diwali-theme) · [Las Vegas Theme](#las-vegas-theme) · [Qatar Theme](#qatar-theme)
 - [Runs everywhere](#runs-everywhere)
 - [Project structure](#project-structure)
 - [Quick start (demo, no backend)](#quick-start-demo-no-backend)
@@ -58,7 +58,7 @@ Highlights:
 - A timing-tower leaderboard with search, "Find me" and your own row pinned in view
 - Every date and time shown in Indian Standard Time
 - Respects "Reduce motion" on every platform
-- Seasonal themes that switch on and off by date, like the [Halloween Theme](#halloween-theme) and the [Diwali Theme](#diwali-theme)
+- Seasonal themes that switch on and off by date, like the [Halloween Theme](#halloween-theme), [Diwali Theme](#diwali-theme), [Las Vegas Theme](#las-vegas-theme) and [Qatar Theme](#qatar-theme)
 
 ## Screenshots
 
@@ -184,6 +184,84 @@ layout, the quiz and scoring are the same.
 
 How it works: the same as the Halloween Theme, with `<html data-season="diwali">`. The surfaces and greys are CSS
 variables as well as the accent colours, so a theme can recolour the whole site.
+
+### Las Vegas Theme
+
+For the Las Vegas Grand Prix, a Saturday-night race on the Strip, the site goes neon from **21 November until 6 pm on
+22 November** (India time), then goes back to Formula 1 red by itself.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/las-vegas/phone-login.jpg" width="200" alt="Las Vegas Theme, phone: sign in with the staring sphere" /><br /><sub>Sign in</sub></td>
+    <td align="center"><img src="docs/screenshots/las-vegas/phone-home.jpg" width="200" alt="Las Vegas Theme, phone: Home with the sphere and a neon race title" /><br /><sub>Home</sub></td>
+    <td align="center"><img src="docs/screenshots/las-vegas/phone-quiz.jpg" width="200" alt="Las Vegas Theme, phone: a quiz question" /><br /><sub>Quiz</sub></td>
+    <td align="center"><img src="docs/screenshots/las-vegas/phone-leaderboard.jpg" width="200" alt="Las Vegas Theme, phone: leaderboard" /><br /><sub>Leaderboard</sub></td>
+  </tr>
+</table>
+
+| Sign in | Home |
+|---|---|
+| <img src="docs/screenshots/las-vegas/desktop-login.jpg" alt="Las Vegas Theme, desktop: sign in with the staring sphere beside the form" /> | <img src="docs/screenshots/las-vegas/desktop-home.jpg" alt="Las Vegas Theme, desktop: Home with a neon race title and the sphere" /> |
+| **Quiz** | **Leaderboard** |
+| <img src="docs/screenshots/las-vegas/desktop-quiz.jpg" alt="Las Vegas Theme, desktop: a quiz question" /> | <img src="docs/screenshots/las-vegas/desktop-leaderboard.jpg" alt="Las Vegas Theme, desktop: leaderboard with light trails along the bottom" /> |
+
+<sub>Demo mode, so the names and scores are sample data.</sub>
+
+What changes:
+
+| | |
+|---|---|
+| **Colours** | Night black, neon pink and electric cyan, with a pink edge of light on cards |
+| **Titles** | Page titles are neon signs: a white core with a pink glow, leaning forward, flickering on, with a pink-to-cyan bar underneath. Small labels are cyan with a ♦ |
+| **Sunset strip** | Under the top bar, a low striped sun sinks behind palm trees over a row of chasing marquee bulbs |
+| **Light trails** | Long-exposure streaks of car lights along the bottom of the page, with pulses of light running along them |
+| **The sphere** | On sign in, a giant sphere with a face takes the globe's place. Its eyes follow your cursor or finger, it blinks, and its band scrolls "ALL IN ON THE RACE · LAS VEGAS GP". It also stands in for the globe on Home and the Las Vegas race until 11:30 am on race day (India time) |
+| **Stamp** | A finished Las Vegas quiz gets an "All in · Las Vegas" stamp, which reads "Locked in" once answers lock |
+| **Greeting** | Home says "Welcome to Vegas. Every lap is a gamble.", sign in carries "Every lap is a gamble.", and the Las Vegas GP carries "♠ Las Vegas · Race night ♦" |
+
+With "Reduce motion" on, the titles don't flicker, the bulbs and light trails stay still and the sphere doesn't blink.
+
+How it works: the same as the Halloween Theme, with `<html data-season="vegas">`. The sphere is
+[`frontend/src/components/vegas-sphere.tsx`](frontend/src/components/vegas-sphere.tsx).
+
+### Qatar Theme
+
+For the Qatar Grand Prix, a night race under the floodlights at Lusail, the site turns to a desert night from
+**29 November until 6 am on 30 November** (India time), so it stays up through the race, then goes back to Formula 1
+red by itself.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/qatar/phone-login.jpg" width="200" alt="Qatar Theme, phone: sign in with a sand-gold headline and a crescent moon" /><br /><sub>Sign in</sub></td>
+    <td align="center"><img src="docs/screenshots/qatar/phone-home.jpg" width="200" alt="Qatar Theme, phone: Home with the Qatar GP in sand gold" /><br /><sub>Home</sub></td>
+    <td align="center"><img src="docs/screenshots/qatar/phone-quiz.jpg" width="200" alt="Qatar Theme, phone: a quiz question" /><br /><sub>Quiz</sub></td>
+    <td align="center"><img src="docs/screenshots/qatar/phone-leaderboard.jpg" width="200" alt="Qatar Theme, phone: leaderboard" /><br /><sub>Leaderboard</sub></td>
+  </tr>
+</table>
+
+| Sign in | Home |
+|---|---|
+| <img src="docs/screenshots/qatar/desktop-login.jpg" alt="Qatar Theme, desktop: sign in with a sand-gold route to Lusail on the globe" /> | <img src="docs/screenshots/qatar/desktop-home.jpg" alt="Qatar Theme, desktop: Home with the Qatar GP, a crescent moon and dunes" /> |
+| **Quiz** | **Leaderboard** |
+| <img src="docs/screenshots/qatar/desktop-quiz.jpg" alt="Qatar Theme, desktop: a quiz question" /> | <img src="docs/screenshots/qatar/desktop-leaderboard.jpg" alt="Qatar Theme, desktop: leaderboard with dunes along the bottom" /> |
+
+<sub>Demo mode, so the names and scores are sample data.</sub>
+
+What changes:
+
+| | |
+|---|---|
+| **Colours** | A warm desert night, with Qatar maroon buttons and fine sand-gold lines on cards |
+| **Titles** | Page titles are sand gold over a small serrated maroon-and-white mark. Small labels are sand gold with a ☾ |
+| **Serrated band** | Under the top bar on every page, a maroon band meets sand-white along a serrated edge, after Qatar's flag |
+| **Night sky** | A crescent moon high on the right and a scatter of twinkling stars |
+| **Dunes** | Three dune ridges along the bottom of the page, the back two edged with moonlight |
+| **Sign in** | "Under the lights at Lusail." above the headline, a sand-gold second line, and a sand-gold route to Lusail on the globe |
+| **Greeting** | Home says "Marhaba. Under the lights at Lusail.", and the Qatar GP carries "☾ Lusail · Race night under the lights ✦" |
+
+The moon, stars and dunes are left out of the quiz screen, and with "Reduce motion" on the stars stay still.
+
+How it works: the same as the Halloween Theme, with `<html data-season="qatar">`.
 
 ## Runs everywhere
 
