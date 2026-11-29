@@ -494,6 +494,7 @@ export default function LoginPage() {
                   <div>
                     {season === 'diwali' && <DiwaliGreeting />}
                     {season === 'vegas' && <p className="sector mb-3">Every lap is a gamble.</p>}
+                    {season === 'qatar' && <p className="sector mb-3">Under the lights at Lusail.</p>}
                     <RevealHeadline />
                     <p className="mt-5 max-w-[26rem] text-base leading-relaxed text-white/80">Answer a few questions before every Grand Prix. Score after the podium. Climb the Communitie Racing championship.</p>
                   </div>

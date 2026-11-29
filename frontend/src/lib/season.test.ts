@@ -21,4 +21,11 @@ describe('seasonAt', () => {
     expect(seasonAt(new Date('2026-11-22T12:29:00Z'))).toBe('vegas');    // 22 Nov, 5:59 pm IST
     expect(seasonAt(new Date('2026-11-22T12:30:00Z'))).toBe(null);       // 22 Nov, 6 pm IST
   });
+  it('turns to a desert night for the Qatar GP from 29 Nov until 6 am on the 30th, India time', () => {
+    expect(seasonAt(new Date('2026-11-28T18:29:00Z'))).toBe(null);       // 28 Nov, 11:59 pm IST
+    expect(seasonAt(new Date('2026-11-28T18:30:00Z'))).toBe('qatar');    // 29 Nov, midnight IST
+    expect(seasonAt(new Date('2026-11-29T16:00:00Z'))).toBe('qatar');    // Qatar GP lights out
+    expect(seasonAt(new Date('2026-11-30T00:29:00Z'))).toBe('qatar');    // 30 Nov, 5:59 am IST
+    expect(seasonAt(new Date('2026-11-30T00:30:00Z'))).toBe(null);       // 30 Nov, 6 am IST
+  });
 });

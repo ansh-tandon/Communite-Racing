@@ -272,6 +272,41 @@ html[data-season='vegas'] .blink { transform-box: fill-box; transform-origin: 50
   html[data-season='vegas'] .vegas-stamp { animation: none; transform: rotate(-5deg); }
 }
 
+/* Qatar GP (29 Nov, see lib/season.ts): a desert night, Qatar maroon with sand-gold type, dunes and a crescent moon */
+html[data-season='qatar'] {
+  --accent: 168 30 72; --accent-hi: 206 58 104; --accent-lo: 112 14 46;
+  --bg: 18 10 15; --surface: 30 18 25; --surface2: 40 25 33; --surface3: 51 32 42; --line: 82 54 60; --muted: 204 188 176; --faint: 142 122 118;
+}
+html[data-season='qatar'] body {
+  background-image:
+    radial-gradient(70rem 32rem at 82% -12%, rgb(233 197 138 / 0.10), transparent 70%),
+    radial-gradient(56rem 30rem at -10% 105%, rgb(168 30 72 / 0.16), transparent 70%);
+  background-attachment: fixed;
+}
+html[data-season='qatar'] .carbon { background-color: rgb(var(--bg)); }
+html[data-season='qatar'] .panel { box-shadow: inset 0 1px 0 rgb(233 197 138 / 0.14), 0 18px 40px -24px rgb(0 0 0 / 0.9); }
+html[data-season='qatar'] .sector { color: #E9C58A; }
+html[data-season='qatar'] p.sector::before { content: '\263E'; margin-right: .5em; color: #F6E7C8; }
+html[data-season='qatar'] .stripe { background: linear-gradient(90deg, #E9C58A, #A81E48 60%, transparent); }
+html[data-season='qatar'] .bg-accent { background-image: linear-gradient(100deg, #8A1538, #B3264F); }
+/* page titles in sand gold, over a small serrated maroon-and-white mark */
+html[data-season='qatar'] main.px-safe h1,
+html[data-season='qatar'] .headline-gold {
+  background-image: linear-gradient(100deg, #FFF4DE, #E9C58A 50%, #C99A5B);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-season='qatar'] main.px-safe h1 { padding-top: .14em; margin-top: -.14em; }
+html[data-season='qatar'] main.px-safe h1::after {
+  content: ''; display: block; width: 120px; height: 8px; margin-top: 12px; border-radius: 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8'%3E%3Crect width='120' height='8' fill='%23F3EBDD'/%3E%3Cpath d='M0 8V6L6 2L12 6L18 2L24 6L30 2L36 6L42 2L48 6L54 2L60 6L66 2L72 6L78 2L84 6L90 2L96 6L102 2L108 6L114 2L120 6V8Z' fill='%23A81E48'/%3E%3C/svg%3E") no-repeat left center / contain;
+}
+html[data-season='qatar'] .star { opacity: .55; box-shadow: 0 0 6px rgb(255 246 230 / 0.7); animation: twinkle 3.4s ease-in-out infinite; }
+html[data-season='qatar'] .moon { filter: drop-shadow(0 0 10px rgb(246 231 200 / 0.55)) drop-shadow(0 0 28px rgb(233 197 138 / 0.25)); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-season='qatar'] .star { animation: none; }
+}
+
 /* matchnight's red floodlight lamp breathes like a broadcast "live" light (Powered by matchnight, Home) */
 .mn-live { animation: mn-live 2.4s ease-in-out infinite; }
 @keyframes mn-live { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }

@@ -50,6 +50,11 @@ export function SeasonNote({ country }: { country: string }) {
       <span aria-hidden className="text-[#00E5FF]">♠</span>Las Vegas · Race night<span aria-hidden>♦</span>
     </p>
   );
+  if (season === 'qatar' && country === 'Qatar') return (
+    <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#E9C58A]/40 bg-[#A81E48]/15 px-3 py-1 text-sm font-semibold text-[#F1D9AE]">
+      <span aria-hidden className="text-[#E9C58A]">☾</span>Lusail · Race night under the lights<span aria-hidden className="text-[#E9C58A]">✦</span>
+    </p>
+  );
   if (season !== 'muertos' || country !== 'Mexico') return null;
   return (
     <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-marigold/40 bg-marigold/10 px-3 py-1 text-sm font-semibold text-marigold">
@@ -322,14 +327,66 @@ export function VegasStamp({ race, locked }: { race: string; locked: boolean }) 
   );
 }
 
+// ---------- Qatar: a desert night under the Lusail floodlights ----------
+
+// The band under the navbar: a maroon field meeting sand-white along a serrated edge, after the flag's nine points.
+function SerratedBand() {
+  const teeth = Array.from({ length: 70 }, (_, i) => `L${i * 24 + 12} 3L${i * 24 + 24} 9`).join('');
+  return (
+    <div aria-hidden className="pointer-events-none h-3 overflow-hidden border-b border-[#E9C58A]/40">
+      <svg className="block h-3 w-full" viewBox="0 0 1680 12" preserveAspectRatio="xMinYMid slice">
+        <rect width="1680" height="12" fill="#F3EBDD" />
+        <path d={`M0 12L0 9${teeth}L1680 12Z`} fill="#8A1538" />
+      </svg>
+    </div>
+  );
+}
+
+// Stars in the top of the sky, where they twinkle, as [left %, top %, radius px, delay s].
+const STARS = [[6, 14, 1.2, 0], [14, 30, 0.9, -1.1], [23, 9, 1.4, -2.3], [34, 22, 0.8, -0.6], [47, 12, 1.1, -1.8], [58, 28, 0.9, -2.9],
+  [66, 8, 1.3, -0.3], [79, 24, 1, -1.5], [88, 34, 0.8, -2.1], [95, 16, 1.2, -0.9], [41, 36, 0.7, -2.6], [72, 40, 0.8, -1.3]] as const;
+
+// Three dune ridges, back to front; the two behind carry a thin line of moonlight along their crests.
+const DUNES = [
+  { crest: 'M0 92C170 66 300 64 470 88S760 58 960 64S1270 102 1440 80', fill: '#3B1424', light: 0.35 },
+  { crest: 'M0 122C220 100 380 104 560 122S900 94 1120 104S1360 128 1440 118', fill: '#2A0E1A', light: 0.22 },
+  { crest: 'M0 142C260 130 520 152 760 143S1220 146 1440 138', fill: '#170910', light: 0 },
+];
+
+function DesertNight() {
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      {STARS.map(([x, y, r, delay], i) => (
+        <span key={i} className="star absolute rounded-full bg-[#FFF6E6]"
+          style={{ left: `${x}%`, top: `${y}%`, width: r * 2, height: r * 2, animationDelay: `${delay}s` }} />
+      ))}
+      {/* a crescent moon high on the right */}
+      <svg viewBox="0 0 40 40" className="moon absolute right-[5%] top-[13%] h-9 w-9 opacity-70 sm:right-[7%] sm:h-12 sm:w-12 sm:opacity-100">
+        <path d="M27 5a16 16 0 1 0 8 25A13 13 0 1 1 27 5z" fill="#F6E7C8" />
+      </svg>
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="absolute inset-x-0 block h-[56px] w-full opacity-80 sm:h-[150px] sm:opacity-100"
+        style={{ bottom: 'var(--tabbar)' }}>
+        {DUNES.map((d, i) => (
+          <g key={i}>
+            <path d={`${d.crest}L1440 160L0 160Z`} fill={d.fill} />
+            {d.light > 0 && <path d={d.crest} fill="none" stroke="#E9C58A" strokeOpacity={d.light} strokeWidth="1.2" vectorEffect="non-scaling-stroke" />}
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 /** The strip under the navbar for whichever festival is on. `slim` (sign-in page): the bulbs only, clear of the logo. */
 export function SeasonBanner({ slim = false }: { slim?: boolean }) {
+  if (season === 'qatar') return <SerratedBand />;
   if (season === 'vegas') return <SunsetStrip slim={slim} />;
   return season === 'diwali' ? <StringLights /> : <PapelPicado />;
 }
 
 /** The decorations behind the page for whichever festival is on. */
 export function SeasonBackdrop({ front = false }: { front?: boolean }) {
+  if (season === 'qatar') return <DesertNight />;
   if (season === 'vegas') return <VegasNight />;
   return season === 'diwali' ? <DiwaliNight front={front} /> : <SpookyNight />;
 }
