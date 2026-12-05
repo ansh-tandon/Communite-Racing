@@ -57,7 +57,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8">
-      <p className="text-muted">{season === 'diwali' ? 'Shubh Deepavali' : season === 'vegas' ? 'Welcome to Vegas' : season === 'qatar' ? 'Marhaba' : 'Welcome back'}{user?.display_name ? `, ${user.display_name.split(' ')[0]}` : ''}.{season === 'vegas' && <span className="text-[#5CE1FF]"> Every lap is a gamble.</span>}{season === 'qatar' && <span className="text-[#E9C58A]"> Under the lights at Lusail.</span>}</p>
+      <p className="text-muted">{season === 'diwali' ? 'Shubh Deepavali' : season === 'vegas' ? 'Welcome to Vegas' : season === 'qatar' ? 'Marhaba' : season === 'abudhabi' ? 'Ahlan' : 'Welcome back'}{user?.display_name ? `, ${user.display_name.split(' ')[0]}` : ''}.{season === 'vegas' && <span className="text-[#5CE1FF]"> Every lap is a gamble.</span>}{season === 'qatar' && <span className="text-[#E9C58A]"> Under the lights at Lusail.</span>}{season === 'abudhabi' && <span className="text-[#FFC27A]"> The season finale at Yas Marina.</span>}</p>
       {hero ? <RaceHero race={hero} season={list} /> :<EmptyState icon={Flag} title="No races yet" body="The season's first quiz appears here as soon as the admin opens it." />}
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">

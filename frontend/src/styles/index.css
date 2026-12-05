@@ -307,6 +307,46 @@ html[data-season='qatar'] .moon { filter: drop-shadow(0 0 10px rgb(246 231 200 /
   html[data-season='qatar'] .star { animation: none; }
 }
 
+/* Abu Dhabi GP (6 Dec, see lib/season.ts): twilight at Yas Marina for the season finale. Dusk blue, a sunset glow
+   on the horizon, the hotel's gridshell canopy lit violet to gold, and fireworks */
+html[data-season='abudhabi'] {
+  --accent: 242 110 64; --accent-hi: 255 150 96; --accent-lo: 176 70 36;
+  --bg: 11 20 36; --surface: 19 31 51; --surface2: 26 40 64; --surface3: 34 50 78; --line: 50 66 98; --muted: 178 190 212; --faint: 116 130 158;
+}
+html[data-season='abudhabi'] body {
+  background-image:
+    radial-gradient(72rem 30rem at 50% 112%, rgb(255 140 80 / 0.16), transparent 70%),
+    radial-gradient(60rem 30rem at 85% -10%, rgb(124 92 255 / 0.16), transparent 70%);
+  background-attachment: fixed;
+}
+html[data-season='abudhabi'] .carbon { background-color: rgb(var(--bg)); }
+html[data-season='abudhabi'] .panel { box-shadow: inset 0 1px 0 rgb(157 180 255 / 0.14), 0 18px 40px -24px rgb(0 0 0 / 0.9); }
+html[data-season='abudhabi'] .sector { color: #FFC27A; }
+html[data-season='abudhabi'] p.sector::before { content: '\25C6'; margin-right: .5em; color: #9DB4FF; }
+html[data-season='abudhabi'] .stripe { background: linear-gradient(90deg, #FFAA5A, #7C5CFF 60%, transparent); }
+html[data-season='abudhabi'] .bg-accent { background-image: linear-gradient(100deg, #E8573A, #F08A3C); }
+/* page titles in sunset colours, over a small strip of the lit lattice */
+html[data-season='abudhabi'] main.px-safe h1,
+html[data-season='abudhabi'] .headline-gold {
+  background-image: linear-gradient(100deg, #FFE6B8, #FFB25C 48%, #FF7A59);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-season='abudhabi'] main.px-safe h1 { padding-top: .14em; margin-top: -.14em; }
+html[data-season='abudhabi'] main.px-safe h1::after {
+  content: ''; display: block; width: 120px; height: 8px; margin-top: 12px; border-radius: 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='.5' stop-color='%233D7BFF'/%3E%3Cstop offset='1' stop-color='%23FFAA5A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='8' fill='url(%23g)'/%3E%3Cpath d='M0 4L4 0L8 4L4 8ZM8 4L12 0L16 4L12 8ZM16 4L20 0L24 4L20 8ZM24 4L28 0L32 4L28 8ZM32 4L36 0L40 4L36 8ZM40 4L44 0L48 4L44 8ZM48 4L52 0L56 4L52 8ZM56 4L60 0L64 4L60 8ZM64 4L68 0L72 4L68 8ZM72 4L76 0L80 4L76 8ZM80 4L84 0L88 4L84 8ZM88 4L92 0L96 4L92 8ZM96 4L100 0L104 4L100 8ZM104 4L108 0L112 4L108 8ZM112 4L116 0L120 4L116 8Z' fill='none' stroke='%230B1424' stroke-width='1'/%3E%3C/svg%3E") no-repeat left center / contain;
+}
+html[data-season='abudhabi'] .lattice { animation: picado 90s linear infinite; }
+html[data-season='abudhabi'] .canopy { animation: canopy 9s ease-in-out infinite; }
+html[data-season='abudhabi'] .glint { animation: twinkle 3s ease-in-out infinite; }
+html[data-season='abudhabi'] .firework { opacity: 0; will-change: transform, opacity; animation: burst 12s ease-out infinite; }
+@keyframes canopy { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-season='abudhabi'] .lattice, html[data-season='abudhabi'] .canopy, html[data-season='abudhabi'] .glint { animation: none; }
+  html[data-season='abudhabi'] .firework { display: none; }
+}
+
 /* matchnight's red floodlight lamp breathes like a broadcast "live" light (Powered by matchnight, Home) */
 .mn-live { animation: mn-live 2.4s ease-in-out infinite; }
 @keyframes mn-live { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }

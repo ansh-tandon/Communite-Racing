@@ -55,6 +55,11 @@ export function SeasonNote({ country }: { country: string }) {
       <span aria-hidden className="text-[#E9C58A]">☾</span>Lusail · Race night under the lights<span aria-hidden className="text-[#E9C58A]">✦</span>
     </p>
   );
+  if (season === 'abudhabi' && /emirates|uae|abu dhabi/i.test(country)) return (
+    <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#FFAA5A]/45 bg-[#7C5CFF]/15 px-3 py-1 text-sm font-semibold text-[#FFD9A8]">
+      <span aria-hidden className="text-[#FFAA5A]">◆</span>Yas Marina · Sunset to floodlights · Season finale<span aria-hidden className="text-[#9DB4FF]">◆</span>
+    </p>
+  );
   if (season !== 'muertos' || country !== 'Mexico') return null;
   return (
     <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-marigold/40 bg-marigold/10 px-3 py-1 text-sm font-semibold text-marigold">
@@ -377,8 +382,88 @@ function DesertNight() {
   );
 }
 
+// ---------- Abu Dhabi: twilight at Yas Marina, the season finale ----------
+
+// The band under the navbar: the hotel's lit gridshell, a lattice of diamonds that glows from dusk violet to sunset gold.
+function LatticeBand() {
+  const id = useId();
+  return (
+    <div aria-hidden className="pointer-events-none h-3 overflow-hidden border-b border-[#FFAA5A]/35 sm:h-4">
+      <div className="lattice flex w-max">
+        {[0, 1].map((k) => (
+          <svg key={k} className="block h-3 w-[1680px] shrink-0 sm:h-4" viewBox="0 0 1680 16" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id={`${id}g${k}`} x1="0" x2="1680" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#7C5CFF" /><stop offset=".25" stopColor="#3D7BFF" /><stop offset=".5" stopColor="#FFAA5A" />
+                <stop offset=".75" stopColor="#3D7BFF" /><stop offset="1" stopColor="#7C5CFF" />
+              </linearGradient>
+              <pattern id={`${id}p${k}`} width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M0 8L8 0L16 8L8 16Z" fill="none" stroke="#0B1424" strokeWidth="1.6" />
+              </pattern>
+            </defs>
+            <rect width="1680" height="16" fill={`url(#${id}g${k})`} />
+            <rect width="1680" height="16" fill={`url(#${id}p${k})`} />
+          </svg>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Fireworks for the finale, in the open sky to the right of the page's text, one at a time: [left %, top %, size px, colour, delay s].
+const FIREWORKS = [[76, 8, 110, '#FFC27A', 0], [90, 26, 130, '#9DB4FF', -4], [58, 12, 90, '#FF7A59', -8]] as const;
+
+function Firework({ size, color }: { size: number; color: string }) {
+  return (
+    <svg viewBox="-50 -50 100 100" width={size} height={size}>
+      {Array.from({ length: 16 }, (_, i) => {
+        const a = (i * Math.PI) / 8, x = Math.cos(a), y = Math.sin(a);
+        return <g key={i}><line x1={x * 12} y1={y * 12} x2={x * 38} y2={y * 38} stroke={color} strokeWidth="1.6" strokeLinecap="round" /><circle cx={x * 44} cy={y * 44} r="2" fill={color} /></g>;
+      })}
+    </svg>
+  );
+}
+
+// The far shore of Yas Island at dusk, the hotel under its glowing canopy, and the marina water with its reflections.
+const SHORE = [[0, 118, 60, 10], [70, 112, 40, 16], [120, 116, 90, 12], [230, 108, 34, 20], [280, 114, 70, 14], [370, 110, 50, 18],
+  [440, 117, 110, 11], [570, 111, 44, 17], [630, 115, 80, 13], [1340, 112, 46, 16], [1395, 116, 45, 12]] as const;
+const GLINTS = [[930, 136, 60, '#9DB4FF'], [1010, 142, 90, '#7C5CFF'], [1100, 137, 70, '#FFAA5A'], [1180, 146, 80, '#9DB4FF'], [1250, 140, 50, '#7C5CFF'],
+  [180, 140, 40, '#FFC27A'], [420, 148, 60, '#FFC27A'], [640, 139, 36, '#FFC27A']] as const;
+
+function YasTwilight() {
+  const id = useId();
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      {FIREWORKS.map(([x, y, size, color, delay], i) => (
+        <div key={i} className="absolute" style={{ left: `${x}%`, top: `${y}%` }}>
+          <div className="firework" style={{ animationDelay: `${delay}s` }}><Firework size={size} color={color} /></div>
+        </div>
+      ))}
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="absolute inset-x-0 block h-[64px] w-full opacity-80 sm:h-[160px] sm:opacity-100"
+        style={{ bottom: 'var(--tabbar)' }}>
+        <defs>
+          <linearGradient id={`${id}c`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#7C5CFF" /><stop offset=".5" stopColor="#3D7BFF" /><stop offset="1" stopColor="#FFAA5A" /></linearGradient>
+          <pattern id={`${id}p`} width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 5L7 0L14 5L7 10Z" fill="none" stroke="#0B1424" strokeWidth="1.2" /></pattern>
+          <linearGradient id={`${id}w`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#13213A" /><stop offset="1" stopColor="#0A1220" /></linearGradient>
+        </defs>
+        {SHORE.map(([x, y, w, h], i) => <rect key={i} x={x} y={y} width={w} height={h} fill="#0E1A2E" />)}
+        {/* the hotel: two low blocks, the canopy arching over them and the gap between */}
+        <rect x="900" y="100" width="150" height="28" fill="#0E1A2E" /><rect x="1150" y="100" width="150" height="28" fill="#0E1A2E" />
+        <path className="canopy" d="M870 112C930 70 1030 62 1100 72S1260 70 1330 112Z" fill={`url(#${id}c)`} />
+        <path d="M870 112C930 70 1030 62 1100 72S1260 70 1330 112Z" fill={`url(#${id}p)`} />
+        <rect x="0" y="128" width="1440" height="32" fill={`url(#${id}w)`} />
+        <path d="M0 128.5H1440" stroke="#FFAA5A" strokeOpacity=".35" vectorEffect="non-scaling-stroke" />
+        {GLINTS.map(([x, y, w, c], i) => (
+          <path key={i} className="glint" d={`M${x} ${y}h${w}`} stroke={c} strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" style={{ animationDelay: `${-i * 0.7}s` }} />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 /** The strip under the navbar for whichever festival is on. `slim` (sign-in page): the bulbs only, clear of the logo. */
 export function SeasonBanner({ slim = false }: { slim?: boolean }) {
+  if (season === 'abudhabi') return <LatticeBand />;
   if (season === 'qatar') return <SerratedBand />;
   if (season === 'vegas') return <SunsetStrip slim={slim} />;
   return season === 'diwali' ? <StringLights /> : <PapelPicado />;
@@ -386,6 +471,7 @@ export function SeasonBanner({ slim = false }: { slim?: boolean }) {
 
 /** The decorations behind the page for whichever festival is on. */
 export function SeasonBackdrop({ front = false }: { front?: boolean }) {
+  if (season === 'abudhabi') return <YasTwilight />;
   if (season === 'qatar') return <DesertNight />;
   if (season === 'vegas') return <VegasNight />;
   return season === 'diwali' ? <DiwaliNight front={front} /> : <SpookyNight />;

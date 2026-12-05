@@ -28,4 +28,11 @@ describe('seasonAt', () => {
     expect(seasonAt(new Date('2026-11-30T00:29:00Z'))).toBe('qatar');    // 30 Nov, 5:59 am IST
     expect(seasonAt(new Date('2026-11-30T00:30:00Z'))).toBe(null);       // 30 Nov, 6 am IST
   });
+  it('turns to a Yas Marina twilight for the Abu Dhabi finale on 6 Dec until 6 am on the 7th, India time', () => {
+    expect(seasonAt(new Date('2026-12-05T18:29:00Z'))).toBe(null);       // 5 Dec, 11:59 pm IST
+    expect(seasonAt(new Date('2026-12-05T18:30:00Z'))).toBe('abudhabi'); // 6 Dec, midnight IST
+    expect(seasonAt(new Date('2026-12-06T13:00:00Z'))).toBe('abudhabi'); // Abu Dhabi GP lights out
+    expect(seasonAt(new Date('2026-12-07T00:29:00Z'))).toBe('abudhabi'); // 7 Dec, 5:59 am IST
+    expect(seasonAt(new Date('2026-12-07T00:30:00Z'))).toBe(null);       // 7 Dec, 6 am IST
+  });
 });
