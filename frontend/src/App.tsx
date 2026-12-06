@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { AppShell } from './components/layout';
+import { ServerWaking } from './components/server-waking';
 import { Skeleton } from './components/ui';
 import { useAuth } from './hooks/useAuth';
 import { AdminNewRacePage, AdminRacePage, AdminRacesPage } from './pages/AdminPages';
@@ -27,6 +28,8 @@ function RequireAdmin() {
 
 export default function App() {
   return (
+    <>
+    <ServerWaking />
     <Routes>
       <Route path="/login" element={<Suspense fallback={<div className="min-h-dvh bg-bg" />}><LoginPage /></Suspense>} />
       {/* public: Google's consent screen links here */}
@@ -49,5 +52,6 @@ export default function App() {
         </Route>
       </Route>
     </Routes>
+    </>
   );
 }

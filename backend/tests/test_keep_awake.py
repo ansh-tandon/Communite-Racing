@@ -1,13 +1,14 @@
 """The API keeps itself awake only while a race is on: two hours before the lock until scored or five hours after."""
 
-from datetime import timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import update
 
 from app.core.db import SessionLocal
 from app.core.security import utcnow
 from app.models import Race
-from app.services.keep_awake import race_on
+from app.services.keep_awake import daily_window, in_daily_window, race_on
 from tests.conftest import set_window
 
 
@@ -46,3 +47,26 @@ async def test_asleep_once_the_race_is_scored(make_race):
 async def test_drafts_never_keep_it_awake(make_race):
     await make_race(open=False)
     assert not await _on()
+
+
+IST = ZoneInfo("Asia/Kolkata")
+
+
+def ist(hour: int, minute: int = 0) -> datetime:
+    return datetime(2026, 12, 7, hour, minute, tzinfo=IST)
+
+
+def test_daily_window_off_by_default():
+    assert daily_window("") is None and not in_daily_window(None, ist(20), IST)
+    assert daily_window("evenings") is None and daily_window("5-5") is None and daily_window("18-25") is None
+
+
+def test_daily_window_evenings():
+    w = daily_window("18-24")
+    assert [in_daily_window(w, ist(h, m), IST) for h, m in [(17, 59), (18, 0), (23, 59), (0, 0)]] == [False, True, True, False]
+    assert in_daily_window(w, ist(20).astimezone(ZoneInfo("UTC")), IST)  # times arrive in UTC
+
+
+def test_daily_window_across_midnight():
+    w = daily_window(" 22 - 2 ")
+    assert [in_daily_window(w, ist(h), IST) for h in (21, 22, 1, 2)] == [False, True, True, False]

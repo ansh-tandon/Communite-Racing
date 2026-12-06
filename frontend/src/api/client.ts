@@ -1,7 +1,10 @@
 import { demoFetch } from '../demo/demoApi';
 
 const TOKEN_KEY = 'crql.token';
-const TIMEOUT_MS = 15_000;
+// The API is on Render's free plan: after 15 idle minutes it sleeps, and the next request waits while it
+// boots (15-50 s). Wait long enough for that instead of failing, and tell the player what's happening.
+const TIMEOUT_MS = 60_000;
+const SLOW_MS = 4_000; // a request this slow is most likely waiting for the server to wake
 
 export const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
 export const DEMO = import.meta.env.VITE_DEMO === 'true' || !API_URL;
@@ -24,6 +27,20 @@ export const tokenStore = {
   set: (t: string) => { try { localStorage.setItem(TOKEN_KEY, t); } catch { /* private mode */ } },
   clear: () => { try { localStorage.removeItem(TOKEN_KEY); } catch { /* private mode */ } },
 };
+
+// How many requests have been waiting longer than SLOW_MS. Read with useSyncExternalStore (ServerWaking).
+let slowCount = 0;
+const slowListeners = new Set<() => void>();
+const setSlow = (delta: number) => { slowCount += delta; slowListeners.forEach((l) => l()); };
+export const serverWaking = {
+  subscribe: (l: () => void) => { slowListeners.add(l); return () => { slowListeners.delete(l); }; },
+  get: () => slowCount > 0,
+};
+
+/** Start the API booting as soon as the page opens (e.g. while someone types their email), not on the first click. */
+export function wakeServer() {
+  if (!DEMO) fetch(`${API_URL}/health`).catch(() => { /* only a nudge */ });
+}
 
 /** Fired when the server says the session is no longer valid. AuthProvider listens. */
 export const SESSION_EXPIRED = 'crql:session-expired';
@@ -51,6 +68,8 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
   } else {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    let wasSlow = false;
+    const slowTimer = setTimeout(() => { wasSlow = true; setSlow(1); }, SLOW_MS);
     try {
       res = await fetch(API_URL + path, {
         method,
@@ -65,6 +84,8 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
       );
     } finally {
       clearTimeout(timer);
+      clearTimeout(slowTimer);
+      if (wasSlow) setSlow(-1);
     }
   }
 

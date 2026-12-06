@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     scheduler_interval_seconds: int = 30
     # Set by Render on every web service. During a race the API calls itself here so the free plan doesn't sleep.
     render_external_url: str = ""
+    # Also stay awake every day between these hours in APP_TIMEZONE, e.g. "18-24" (6 pm to midnight) or
+    # "22-2" (across midnight). Empty = only during races. Each awake hour counts against the 750 free
+    # hours a month that every free Render web service on the account shares.
+    keep_awake_daily: str = ""
 
     # OpenF1 auto-answers. Free without an account (after each session); live needs a paid account.
     openf1_enabled: bool = True
