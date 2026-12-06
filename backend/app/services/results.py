@@ -8,7 +8,7 @@ one transaction, so a failure leaves the race exactly as it was.
 
 from typing import Any
 
-from sqlalchemy import and_, case, delete, func, or_, select, update
+from sqlalchemy import and_, case, delete, func, or_, select, true, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -23,6 +23,12 @@ LIVE_SOURCE = "openf1_live"  # provisional, read during the race: never scored
 
 def display_name():
     return func.coalesce(User.display_name, func.concat("Player ", User.id)).label("name")
+
+
+def shown_on_leaderboard(race_id: int):
+    """SQL condition: the user isn't hidden from this race by LEADERBOARD_HIDDEN (needs User in the query)."""
+    hidden = get_settings().leaderboard_hidden_by_race.get(race_id)
+    return func.lower(User.email).not_in(hidden) if hidden else true()
 
 
 def rules(questions: dict[int, Question]) -> list[QuestionRule]:
@@ -203,13 +209,17 @@ async def score_race(
 
 async def race_entries(s: AsyncSession, race_id: int) -> dict[int, dict[int, Any]]:
     """{user_id: {question_id: value}} for everyone who entered, even with no answers."""
+    # hidden players' entries stay stored but are never scored, so they get no row and no place
     entries: dict[int, dict[int, Any]] = {
-        uid: {} for uid in (await s.scalars(select(Submission.user_id).where(Submission.race_id == race_id))).all()
+        uid: {} for uid in (await s.scalars(
+            select(Submission.user_id).join(User, User.id == Submission.user_id)
+            .where(Submission.race_id == race_id, shown_on_leaderboard(race_id)))).all()
     }
     rows = await s.execute(
         select(Submission.user_id, Answer.question_id, Answer.value)
         .join(Answer, Answer.submission_id == Submission.id)
-        .where(Submission.race_id == race_id)
+        .join(User, User.id == Submission.user_id)
+        .where(Submission.race_id == race_id, shown_on_leaderboard(race_id))
     )
     for uid, qid, v in rows:
         entries[uid][qid] = v
@@ -287,7 +297,7 @@ async def race_leaderboard(s: AsyncSession, race_id: int, limit: int | None = No
     q = (
         select(Score.rank, Score.user_id, display_name(), Score.points, Score.correct_count)
         .join(User, User.id == Score.user_id)
-        .where(Score.race_id == race_id)
+        .where(Score.race_id == race_id, shown_on_leaderboard(race_id))
         .order_by(Score.rank, Score.user_id)
     )
     if limit:

@@ -26,6 +26,9 @@ class Settings(BaseSettings):
 
     frontend_origin: str = "http://localhost:5173"
     admin_emails: str = ""
+    # Players left off one race's leaderboard, as comma-separated "race_id:email", e.g. "9:me@example.com".
+    # Their entry stays stored but isn't scored, so everyone else's places close up.
+    leaderboard_hidden: str = ""
     sentry_dsn: str = ""
 
     # Admin panel shows and accepts times in this zone; the database stores UTC.
@@ -57,6 +60,15 @@ class Settings(BaseSettings):
     def frontend_origin_list(self) -> list[str]:
         # Comma-separated, e.g. the onrender.com URL plus a custom domain.
         return [o.strip().rstrip("/") for o in self.frontend_origin.split(",") if o.strip()]
+
+    @property
+    def leaderboard_hidden_by_race(self) -> dict[int, set[str]]:
+        out: dict[int, set[str]] = {}
+        for item in self.leaderboard_hidden.split(","):
+            race, sep, email = item.strip().partition(":")
+            if sep and race.strip().isdigit() and email.strip():
+                out.setdefault(int(race), set()).add(email.strip().lower())
+        return out
 
     @property
     def admin_email_set(self) -> set[str]:
